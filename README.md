@@ -90,16 +90,20 @@ The table reports the three example designs. The bus-functional models are not s
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
 |---|---|--:|--:|--:|--:|--:|--:|
-| `skid_dw64` | DW=64 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `adder_w32` | W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `adder_w128` | W=128 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `fifo_d16_dw8` | DW=8, DEPTH=16, OUT_REG=0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `fifo_d1024_dw32` | DW=32, DEPTH=1024, OUT_REG=1 | n/a | n/a | n/a | n/a | n/a | n/a |
+| `skid_dw64` | DW=64 | 37 | 133 | 0 | 0 | 784 | 4 |
+| `adder_w32` | W=32 | 34 | 86 | 0 | 0 | 784 | 3 |
+| `adder_w128` | W=128 | 130 | 326 | 0 | 0 | 600 | 9 |
+| `fifo_d16_dw8` | DW=8, DEPTH=16, OUT_REG=0 | 24 (8 as RAM) | 29 | 0 | 0 | 653 | 3 |
+| `fifo_d1024_dw32` | DW=32, DEPTH=1024, OUT_REG=1 | 36 | 35 | 1 | 0 | 558 | 7 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
 - **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it between configurations, not against measurements.
 - n/a means the run is missing or failed. Raw tool reports are not committed; the parsed CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
+
+![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
+
+All five configurations meet their clock constraint. The skid buffer and the 32-bit adder stop at the 784 MHz clock pulse-width limit of the flip-flops, the small FIFO at the 653 MHz limit of its LUT RAM, and the deep FIFO at the 558 MHz limit of the block RAM. Only the 128-bit adder is limited by a logic path, its carry chain, at 600 MHz.
 
 ## Verification of the kit
 
