@@ -1,6 +1,6 @@
-config,part,tool,clock_ns,wns_ns,wpws_ns,fmax_mhz,lut,lutram,ff,carry,bram,dsp,dyn_power_w,static_power_w
-adder_w128,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.5,0.834,0.975,600.2,130,0,326,16,0,0,0.009,0.592
-adder_w32,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,1.141,0.725,784.3,34,0,86,4,0,0,0.003,0.592
-fifo_d1024_dw32,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.5,1.381,0.708,558.0,36,0,35,2,1,0,0.007,0.592
-fifo_d16_dw8,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,0.577,0.468,652.7,24,8,29,0,0,0,0.003,0.592
-skid_dw64,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,1.034,0.725,784.3,37,0,133,0,0,0,0.004,0.592
+config,part,tool,clock_ns,wns_ns,wpws_ns,min_period_ns,clock_buffer_fmax_mhz,fmax_mhz,lut,lutram,ff,carry,bram,uram,dsp,dyn_power_w,static_power_w
+adder_w128,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.5,0.834,0.975,0.55,775.0,600.2,130,0,326,16,0,0,0,0.009,0.592
+adder_w32,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,1.141,0.725,0.55,775.0,775.0,34,0,86,4,0,0,0,0.003,0.592
+fifo_d1024_dw32,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.5,1.381,0.708,1.569,775.0,637.3,36,0,35,2,1,0,0,0.007,0.592
+fifo_d16_dw8,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,0.577,0.468,1.064,775.0,702.7,24,8,29,0,0,0,0,0.003,0.592
+skid_dw64,xczu7ev-ffvc1156-2-e,Vivado 2025.2,2.0,1.034,0.725,0.55,775.0,775.0,37,0,133,0,0,0,0,0.004,0.592
