@@ -1,0 +1,6 @@
+# NAME            TOP          CLK_NS  PARAMS
+skid_dw64         skid_buffer  2.0     DW=64
+adder_w32         pipe_adder   2.0     W=32
+adder_w128        pipe_adder   2.5     W=128
+fifo_d16_dw8      ram_fifo     2.0     DW=8,DEPTH=16,OUT_REG=0
+fifo_d1024_dw32   ram_fifo     2.5     DW=32,DEPTH=1024,OUT_REG=1

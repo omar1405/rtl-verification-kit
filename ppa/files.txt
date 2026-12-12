@@ -1,0 +1,4 @@
+# The three example designs. The BFMs in hdl/ are simulation-only.
+examples/skid_buffer/skid_buffer.v
+examples/pipe_adder/pipe_adder.v
+examples/ram_fifo/ram_fifo.v
