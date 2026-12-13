@@ -39,7 +39,10 @@ module clk_rst_gen #(
         end
     end
 
+    // A simulation clock is driven with a blocking assignment.
+    /* verilator lint_off BLKSEQ */
     always #(PERIOD / 2.0) clk = ~clk;
+    /* verilator lint_on BLKSEQ */
 
     always @(posedge clk) begin
         count <= count + 32'd1;
